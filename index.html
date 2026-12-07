@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoteNest – Online Notes Management System</title>
+<style>
+:root{--bg:#EDF4FC;--surface:#fff;--ink:#162B48;--muted:#4a5a70;--accent:#3070C4;--accent-soft:#DCE7F6;--line:#D7E2F0;--hero:#162B48;--hero-ink:#fff;--hero-muted:#ADCDF5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1828;--surface:#162338;--ink:#e8f0fb;--muted:#9fb2cb;--accent:#6aa5ee;--accent-soft:#1f3556;--line:#26395a;--hero:#0a1322;--hero-ink:#fff;--hero-muted:#ADCDF5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1828;--surface:#162338;--ink:#e8f0fb;--muted:#9fb2cb;--accent:#6aa5ee;--accent-soft:#1f3556;--line:#26395a;--hero:#0a1322;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Aptos","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:54px;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--accent);font-size:1.1rem;margin-right:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem}nav a:hover{color:var(--accent)}
+.hero{background:var(--hero);color:var(--hero-ink);padding:72px 0 80px}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.14em;color:var(--hero-muted);border:1px solid #3a5278;padding:4px 12px;border-radius:99px}
+h1{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.05;margin:18px 0 8px}
+.hero h2{font-size:clamp(1.2rem,4vw,1.7rem);font-weight:400;color:var(--hero-muted);margin:0 0 16px}
+.hero p{max-width:520px;color:#d4e3f8}
+.by{margin-top:28px;font-size:.9rem;color:var(--hero-muted)}.by b{color:#fff}
+.btn{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+section{padding:56px 0}
+h3{font-size:1.7rem;margin:0 0 6px}.lead{color:var(--muted);margin:0 0 26px;max-width:640px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h4{margin:0 0 6px;font-size:1rem}.card p{margin:0;color:var(--muted);font-size:.93rem}
+.k{display:inline-block;font-size:.7rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin-bottom:8px}
+ul.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.check li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 44px;position:relative}
+ul.check li:before{content:"✓";position:absolute;left:16px;color:var(--accent);font-weight:700}
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+.alt .card{background:var(--bg)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft);font-size:.85rem}tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);font-size:.9em}
+.demo{display:grid;gap:16px;grid-template-columns:1fr 1.4fr}
+@media(max-width:760px){.demo{grid-template-columns:1fr}}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:#fff;font-weight:600}
+button.ghost{background:var(--accent-soft);color:var(--ink)}
+.note{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.note small{color:var(--accent);font-weight:700}.note p{margin:4px 0 8px;color:var(--muted);font-size:.9rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.thanks{background:var(--hero);color:#fff;text-align:center;padding:60px 0}
+.thanks p{color:var(--hero-muted);margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>NoteNest</b><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#tech">Tech</a><a href="#modules">Modules</a><a href="#data">Data</a><a href="#demo">Demo</a><a href="#outcome">Outcome</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="tag">MINI PROJECT</span>
+<h1>NoteNest</h1>
+<h2>Online Notes Management System</h2>
+<p>A simple way to create, organize and manage study notes.</p>
+<a class="btn" href="#demo">Try the demo</a>
+<div class="by">Presented by <b>Hayantikka KP</b> | 25IZ019<br>PSG Institute of Advanced Studies</div>
+</div></header>
+
+<section id="problem"><div class="wrap">
+<h3>Why do we need this system?</h3>
+<p class="lead">Students often save study material in different notebooks, folders and files. This makes it harder to find the right note when they need it.</p>
+<div class="grid">
+<div class="card"><span class="k">SCATTERED NOTES</span><p>Study material is stored in many places.</p></div>
+<div class="card"><span class="k">TIME-CONSUMING</span><p>Finding a particular topic can take time.</p></div>
+<div class="card"><span class="k">HARD TO UPDATE</span><p>Editing and organizing notes manually is inconvenient.</p></div>
+</div></div></section>
+
+<section id="solution" class="alt"><div class="wrap">
+<h3>Our proposed solution</h3>
+<p class="lead">NoteNest brings a student’s study notes together in one easy-to-use web application.</p>
+<ul class="check">
+<li>Create and save notes with a title, subject and content.</li>
+<li>Keep notes organized by subject.</li>
+<li>Search for notes when needed.</li>
+<li>Edit or delete notes whenever required.</li>
+</ul></div></section>
+
+<section id="objectives"><div class="wrap">
+<h3>Project objectives</h3>
+<p class="lead">What the project sets out to achieve.</p>
+<ul class="check">
+<li>Make it easy to create and store academic notes.</li>
+<li>Keep study material organized subject-wise.</li>
+<li>Help students find notes quickly.</li>
+<li>Allow notes to be edited or deleted.</li>
+<li>Save time and reduce dependence on paper notes.</li>
+</ul></div></section>
+
+<section id="tech" class="alt"><div class="wrap">
+<h3>Tools and technologies</h3>
+<p class="lead">The stack behind NoteNest.</p>
+<div class="grid">
+<div class="card"><h4>Python</h4><p>Handles the application logic.</p></div>
+<div class="card"><h4>Flask</h4><p>Connects the web pages with Python.</p></div>
+<div class="card"><h4>HTML</h4><p>Builds the structure of each page.</p></div>
+<div class="card"><h4>CSS</h4><p>Makes the interface clear and attractive.</p></div>
+<div class="card"><h4>SQLite</h4><p>Stores notes in a local database.</p></div>
+<div class="card"><h4>Figma</h4><p>Used to plan the screen designs.</p></div>
+</div></div></section>
+
+<section id="modules"><div class="wrap">
+<h3>Main modules</h3>
+<p class="lead">Six modules cover the whole note-taking workflow.</p>
+<div class="grid">
+<div class="card"><span class="k">01</span><h4>Login</h4><p>Allows the user to enter the application.</p></div>
+<div class="card"><span class="k">02</span><h4>Dashboard</h4><p>Shows notes and subject categories.</p></div>
+<div class="card"><span class="k">03</span><h4>Add notes</h4><p>Creates and saves a new note.</p></div>
+<div class="card"><span class="k">04</span><h4>View notes</h4><p>Displays all saved notes.</p></div>
+<div class="card"><span class="k">05</span><h4>Edit / Delete</h4><p>Updates or removes a selected note.</p></div>
+<div class="card"><span class="k">06</span><h4>Search</h4><p>Finds notes by title or subject.</p></div>
+</div></div></section>
+
+<section id="ds" class="alt"><div class="wrap">
+<h3>Data structures used</h3>
+<p class="lead">Simple structures and algorithms keep the app fast and easy to follow.</p>
+<div class="grid">
+<div class="card"><h4>List</h4><p>Keeps a collection of notes for display.</p></div>
+<div class="card"><h4>Dictionary</h4><p>Helps access a note using its ID.</p></div>
+<div class="card"><h4>Stack</h4><p>Stores recently deleted notes for an undo option.</p></div>
+<div class="card"><h4>Linear search</h4><p>Checks note titles or subjects one by one.</p></div>
+<div class="card"><h4>Sorting</h4><p>Arranges notes by title or date.</p></div>
+</div></div></section>
+
+<section id="data"><div class="wrap">
+<h3>Database design</h3>
+<p class="lead">We use SQLite to store each note so it can be viewed and updated later.</p>
+<div class="tbl"><table>
+<tr><th>Field</th><th>What it stores</th></tr>
+<tr><td><code>note_id</code></td><td>A unique number for each note</td></tr>
+<tr><td><code>title</code></td><td>The heading of the note</td></tr>
+<tr><td><code>subject</code></td><td>The subject name</td></tr>
+<tr><td><code>content</code></td><td>The note’s text</td></tr>
+<tr><td><code>created_at</code> / <code>updated_at</code></td><td>When the note was created or last changed</td></tr>
+</table></div></div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<h3>Live demo</h3>
+<p class="lead">A small in-browser preview of the idea: add, search, delete and undo (the undo uses a stack, as in the project). Notes here are not saved.</p>
+<div class="demo">
+<div class="card">
+<input id="t" placeholder="Title">
+<input id="s" placeholder="Subject">
+<textarea id="c" rows="4" placeholder="Content"></textarea>
+<button onclick="add()">Add note</button>
+</div>
+<div>
+<div class="row" style="margin-bottom:10px"><input id="q" placeholder="Search by title or subject" oninput="draw()" style="flex:1;margin:0"><select id="o" onchange="draw()" style="width:auto;margin:0"><option value="date">Newest</option><option value="title">Title A–Z</option></select><button class="ghost" id="u" onclick="undo()">Undo delete</button></div>
+<div id="list"></div>
+</div></div></div></section>
+
+<section id="outcome"><div class="wrap">
+<h3>Expected outcome</h3>
+<p class="lead">What students gain from using NoteNest.</p>
+<ul class="check">
+<li>Students can keep their academic notes in one place.</li>
+<li>Notes can be organized and searched by subject or title.</li>
+<li>Saved notes can be edited or deleted when needed.</li>
+<li>The system makes everyday note management simpler.</li>
+</ul>
+<div class="card" style="margin-top:16px"><span class="k">IN SHORT</span><p>Simple, organized and easy note management.</p></div>
+</div></section>
+
+<section class="thanks"><div class="wrap">
+<h3 style="font-size:2.2rem">Thank you</h3>
+<p>NoteNest – Online Notes Management System</p>
+<p>Presented by Hayantikka KP | 25IZ019</p>
+<p>PSG Institute of Advanced Studies</p>
+</div></section>
+<footer>NoteNest • Hayantikka KP</footer>
+
+<script>
+let notes=[{id:1,title:"Binary Trees",subject:"Data Structures",content:"Each node has at most two children.",ts:1},{id:2,title:"Flask Routes",subject:"Web Dev",content:"Routes map URLs to Python functions.",ts:2}],trash=[],nid=3;
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function add(){const t=$("t").value.trim(),s=$("s").value.trim(),c=$("c").value.trim();if(!t||!s)return;notes.push({id:nid++,title:t,subject:s,content:c,ts:Date.now()});$("t").value=$("s").value=$("c").value="";draw()}
+function del(id){const i=notes.findIndex(n=>n.id===id);if(i>-1){trash.push(notes.splice(i,1)[0]);draw()}}
+function undo(){const n=trash.pop();if(n){notes.push(n);draw()}}
+function draw(){const q=$("q").value.toLowerCase();
+let r=notes.filter(n=>n.title.toLowerCase().includes(q)||n.subject.toLowerCase().includes(q));
+r.sort($("o").value==="title"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>b.ts-a.ts);
+$("u").disabled=!trash.length;$("u").style.opacity=trash.length?1:.5;
+$("list").innerHTML=r.length?r.map(n=>`<div class="note"><small>${esc(n.subject)}</small><h4 style="margin:2px 0">${esc(n.title)}</h4><p>${esc(n.content)}</p><button class="ghost" onclick="del(${n.id})">Delete</button></div>`).join(""):'<p class="lead">No notes found.</p>'}
+draw();
+</script>
+</body>
+</html>
